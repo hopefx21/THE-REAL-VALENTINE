@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odilia · Valentine birthday</title>
+    <!-- fonts & icons (Google Font & Font Awesome for music toggle) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a0b10 0%, #4a1f2f 70%, #781f40 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+            color: #fff7ed;
+        }
+
+        /* floating hearts / subtle romance */
+        .floating-heart {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.2;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 18s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0.25; }
+        }
+
+        /* main card */
+        .card {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 235, 240, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px 20px 60px 20px;
+            border: 2px solid rgba(255, 200, 220, 0.5);
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 4px #ff99aa33 inset;
+            padding: 2rem 2rem 2.5rem;
+            position: relative;
+            z-index: 20;
+            transition: all 0.3s;
+        }
+
+        /* photo section - pic big small as requested */
+        .photo-frame {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .photo-frame img {
+            width: 200px;        /* slightly bigger than before but still balanced — "big small" */
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid #ffccd9;
+            box-shadow: 0 10px 25px #8b000080, 0 0 30px #ffb6c1;
+            transition: 0.4s ease;
+        }
+
+        .photo-frame img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 40px #ffa5b9;
+        }
+
+        .photo-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            text-shadow: 2px 2px 0 #a11f4f;
+            background: linear-gradient(45deg, #ffe5e5, #ffb3c6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .trio-badge {
+            background: #c1255c;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 0 #630020;
+            color: #fff0dc;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid #ffbfd4;
+        }
+
+        .message-box {
+            background: rgba(15, 5, 10, 0.3);
+            border-left: 6px solid #ff6070;
+            border-radius: 30px 10px 30px 10px;
+            padding: 1.5rem 1.8rem;
+            margin: 1.2rem 0;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 8px 18px #1f0a0f;
+        }
+
+        .message-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .message-text i {
+            color: #ff99bb;
+            width: 1.8rem;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .percentage-list {
+            background: #fff0f3d9;
+            color: #2c0c18;
+            padding: 1.2rem 1.8rem;
+            border-radius: 60px 20px 60px 20px;
+            font-weight: 600;
+            margin: 1rem 0 1.5rem;
+            font-size: 1.25rem;
+            border: 2px dashed #ff4d6d;
+            box-shadow: 0 0 0 4px #ffb6c1 inset;
+        }
+
+        .percentage-list span {
+            color: #b4285c;
+        }
+
+        .highlight {
+            background: #ff8a9f;
+            color: #2c0b15;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 700;
+        }
+
+        .wish-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1rem;
+            margin: 1rem 0 1.5rem;
+            justify-content: center;
+        }
+
+        .wish-chip {
+            background: #9f2b50e6;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.15rem;
+            border: 2px solid #ffb6c1;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+            box-shadow: 0 5px 0 #4e1025;
+        }
+
+        .wish-chip i {
+            margin-right: 8px;
+            color: #ffdb70;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: right;
+            margin-top: 2rem;
+            border-top: 2px solid #ff7f9f;
+            padding-top: 1rem;
+            color: #fff2d7;
+            text-shadow: 2px 2px 0 #882244;
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #ff3250dd;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 200;
+            box-shadow: 0 0 25px #ff99aa;
+            border: 3px solid #ffdfe6;
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+        }
+
+        .music-toggle:hover {
+            background: #ff1f3f;
+            transform: scale(1.1);
+        }
+
+        /* fireworks canvas */
+        #fireworksCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* smaller screens */
+        @media (max-width: 500px) {
+            .card { padding: 1.5rem 1rem; }
+            .photo-frame img { width: 150px; height: 150px; } /* keeps big small vibe on mobile */
+            .percentage-list { font-size: 1rem; padding: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- romantic floating hearts (background vibes) -->
+    <div class="floating-heart" style="left: 5%; top: 10%; animation-duration: 14s;">❤️</div>
+    <div class="floating-heart" style="left: 20%; top: 70%; animation-duration: 19s;">🌸</div>
+    <div class="floating-heart" style="left: 80%; top: 30%; animation-duration: 22s;">❤️</div>
+    <div class="floating-heart" style="left: 45%; top: 85%; animation-duration: 17s;">🌹</div>
+    <div class="floating-heart" style="left: 92%; top: 15%; animation-duration: 25s;">❤️</div>
+    <div class="floating-heart" style="left: 8%; top: 45%; animation-duration: 20s;">🌸</div>
+
+    <!-- canvas for fireworks (z-index low, but visible) -->
+    <canvas id="fireworksCanvas"></canvas>
+
+    <!-- main birthday card -->
+    <div class="card">
+        <div class="photo-frame">
+            <!-- odilia.jpeg from folder (adjust if needed) -->
+            <img src="odilia.jpeg" alt="Odilia – our Valentine" onerror="this.onerror=null; this.src='https://via.placeholder.com/300/ffb6c1/8a2f4d?text=Odilia';">
+            <div class="photo-caption">✨ Odilia ✨</div>
+        </div>
+
+        <div class="trio-badge">
+            <i class="fas fa-crown" style="margin-right: 6px;"></i> special one from the Trio <i class="fas fa-heart" style="margin-left: 6px; color: #ffdb70;"></i>
+        </div>
+
+        <!-- main message 1 -->
+        <div class="message-box">
+            <div class="message-text"><i class="fas fa-heart"></i> Happy birthday to my original Valentine! Before anyone else came along, there was us. So glad we're celebrating together today! 🎈🥳</div>
+            <div class="message-text"><i class="fas fa-heart"></i> You share your birthday with the day of love—how fitting for someone with the biggest heart. Happy birthday, my forever Valentine 🎉🍾🍻.</div>
+        </div>
+
+        <!-- roses are red ... -->
+        <div style="background: #ff99bb33; padding: 1rem; border-radius: 30px; margin: 0.5rem 0; font-style: italic; border-left: 8px solid #ff4466;">
+            🌹 Roses are red, violets are blue, We are so glad our best friend's birthday is today too! Happy birthday and happy Valentine's—you're the best!" ❤️😂
+        </div>
+
+        <!-- god really said -->
+        <p style="margin: 1.2rem 0; font-size: 1.3rem; background: #2e0e1940; padding: 0.8rem; border-radius: 30px;">
+            😭 Imagine being born on Valentine’s Day… God really said,<br> 
+            <span style="font-weight: 700; color: #ffbfd7;">“Let me drop extra drama, extra beauty, extra madness all in one human.”</span>
+        </p>
+
+        <!-- percentage list (bestie stats) -->
+        <div class="percentage-list">
+            Our dear bestie, you are:<br>
+            <span>😍 50% beauty</span><br>
+            <span>😒 30% stubbornness</span><br>
+            <span>🤦🏾‍♂️ 16.5% wahala</span><br>
+            <span>😂 3.5% sense (sometimes)</span><br>
+            ❤️ But 100% our person
+        </div>
+
+        <!-- Valentine world celebration -->
+        <div style="background: #a13557; border-radius: 40px; padding: 1rem 1.5rem; margin-bottom: 1.5rem;">
+            <i class="fas fa-globe" style="margin-right: 8px;"></i> Valentine’s Day is about love, so technically the whole world is celebrating YOU today. Even couples fighting somewhere are fighting because they can’t find someone like you 😌😂
+        </div>
+
+        <!-- thank you list (compact) -->
+        <div style="background: #270f1ab0; border-radius: 30px; padding: 1.3rem;">
+            <div><i class="fas fa-check-circle" style="color:#ff90b0;"></i> Thank you for:</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin-top: 0.5rem;">
+                <span class="highlight">listening to our nonsense</span>
+                <span class="highlight">supporting our delusions</span>
+                <span class="highlight">being broke with us</span>
+                <span class="highlight">still look for food give that small one 😍😫😫</span>
+                <span class="highlight">acting like we own properties in East Legon 😭</span>
+            </div>
+        </div>
+
+        <!-- another year / value like land -->
+        <p style="margin: 1.5rem 0 0.8rem; font-size: 1.4rem; font-weight: 500; background: linear-gradient(90deg, #ffb3c6, #ffe2eb); padding: 0.5rem 1rem; border-radius: 60px; color: #3d1423;">
+            🏡 Another year older — you’re not aging… you’re just increasing in value like land 🏡✨
+        </p>
+
+        <!-- May this year bring you (added exactly as requested) -->
+        <div style="font-size: 1.6rem; font-weight: 600; margin: 1.2rem 0 0.2rem; text-align: center; color: #ffd9e2; text-shadow: 2px 2px 0 #a01b44;">
+            May this year bring you:
+        </div>
+
+        <!-- wishes grid -->
+        <div class="wish-grid">
+            <div class="wish-chip"><i class="fas fa-feather"></i> A soft life</div>
+            <div class="wish-chip"><i class="fas fa-male"></i> tall, dark, handsome blessing 😏</div>
+            <div class="wish-chip"><i class="fas fa-coins"></i> Money that doesn’t finish</div>
+            <div class="wish-chip"><i class="fas fa-spa"></i> Less stress (u stress us enough)</div>
+        </div>
+
+        <!-- final messages -->
+        <div style="font-size: 1.5rem; font-weight: 600; margin: 1rem 0;">
+            Happy Birthday, my Valentine by force ❤️😂
+        </div>
+        <div style="background: #f04e6e; padding: 0.7rem; border-radius: 30px; font-size: 1.2rem; margin-bottom: 1rem;">
+            If nobody loves you today, check well — We dey here.
+        </div>
+        <div style="font-size: 1.7rem; margin-bottom: 1rem;">
+            😎❤️ Now go and shine before we change our mind.
+        </div>
+
+        <div class="signature">
+            forever yours, the trio 💋
+        </div>
+    </div>
+
+    <!-- audio element (girl.mp3) with autoplay & loop, muted initially to satisfy browser autoplay policy -->
+    <audio id="bgMusic" loop muted playsinline>
+        <source src="girl.mp3" type="audio/mpeg">
+        Your browser does not support the audio tag.
+    </audio>
+
+    <!-- music toggle button -->
+    <div class="music-toggle" id="musicToggle">
+        <i id="musicIcon" class="fas fa-volume-mute"></i>
+    </div>
+
+    <script>
+        (function() {
+            // -------------------- FIREWORKS (romantic celebration) --------------------
+            const canvas = document.getElementById('fireworksCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.velocity = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 };
+                    this.alpha = 1;
+                    this.friction = 0.96;
+                    this.gravity = 0.1;
+                    this.size = Math.random() * 4 + 2;
+                }
+                update() {
+                    this.velocity.x *= this.friction;
+                    this.velocity.y *= this.friction;
+                    this.velocity.y += this.gravity;
+                    this.x += this.velocity.x;
+                    this.y += this.velocity.y;
+                    this.alpha -= 0.008;
+                }
+                draw() {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function createFirework() {
+                // random positions, but mostly upper half / center
+                const x = Math.random() * width * 0.4 + width * 0.3;
+                const y = Math.random() * height * 0.4 + height * 0.1;
+                const color = `hsl(${Math.random() * 60 + 320}, 90%, 70%)`; // pink/purple/red spectrum
+                const particleCount = 50 + Math.floor(Math.random() * 40);
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle(x, y, color));
+                }
+            }
+
+            // firework intervals: multiple launches
+            setInterval(() => {
+                if (Math.random() > 0.4) createFirework(); // random burst
+            }, 600);
+
+            setInterval(() => {
+                createFirework(); // guaranteed at least one every 1.8sec
+            }, 1800);
+
+            function animateFireworks() {
+                ctx.clearRect(0, 0, width, height);
+                // optional trailing effect
+                ctx.fillStyle = 'rgba(26, 10, 20, 0.2)'; // subtle fade matches background
+                ctx.fillRect(0, 0, width, height);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].alpha <= 0 || particles[i].y > height + 50) {
+                        particles.splice(i, 1);
+                    }
+                }
+                requestAnimationFrame(animateFireworks);
+            }
+            animateFireworks();
+
+            // -------------------- MUSIC HANDLING (girl.mp3) --------------------
+            const audio = document.getElementById('bgMusic');
+            const toggleBtn = document.getElementById('musicToggle');
+            const icon = document.getElementById('musicIcon');
+
+            // We'll use a user gesture to unmute and play, since autoplay with sound is blocked
+            // By default it's muted (autoplay muted is allowed). When they click, unmute & play.
+            let audioStarted = false;
+
+            function enableAudio() {
+                if (audioStarted) {
+                    // if it's playing, we toggle pause
+                    if (audio.paused) {
+                        audio.play().catch(e => console.log("play error", e));
+                        icon.className = 'fas fa-volume-up';
+                    } else {
+                        audio.pause();
+                        icon.className = 'fas fa-volume-mute';
+                    }
+                } else {
+                    // first time: unmute, set volume and play
+                    audio.muted = false;
+                    audio.volume = 0.4;
+                    audio.loop = true;
+                    audio.play().then(() => {
+                        audioStarted = true;
+                        icon.className = 'fas fa-volume-up';
+                    }).catch(err => {
+                        console.warn('Audio play failed, but we show toast. User may need to click again.');
+                        // If still fails, we keep icon as muted
+                        icon.className = 'fas fa-volume-mute';
+                    });
+                }
+            }
+
+            toggleBtn.addEventListener('click', enableAudio);
+
+            // extra: if audio ever ends (just in case), we keep loop true.
+            audio.addEventListener('ended', () => {
+                if (audioStarted) {
+                    audio.currentTime = 0;
+                    audio.play().catch(e => null);
+                }
+            });
+
+            // try to preload
+            audio.load();
+
+            // tiny fallback: if user never clicks, we show muted icon. If they click, we start.
+
+            // also add double click on card for extra boom (optional)
+            document.querySelector('.card').addEventListener('dblclick', function(e) {
+                for (let i=0;i<3;i++) createFirework(); // manual fireworks
+            });
+
+            // make sure image exists; if 404, console will show but we have fallback in onerror
+        })();
+    </script>
+</body>
+</html>
